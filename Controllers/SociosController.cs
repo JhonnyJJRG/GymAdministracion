@@ -23,7 +23,7 @@ namespace GymAdministracion.Controllers
             return await _context.Socios.ToListAsync();
         }
         
-        [Authorize(Roles = "ADMIN,SOCIO,ENTRENADORES")]
+        [Authorize(Roles = "ADMIN,ENTRENADORES")]
         [HttpGet("{id}")]
         public async Task<ActionResult<Socio>> GetSocio(int id)
         {
