@@ -15,7 +15,7 @@ public partial class GymAdminContext : DbContext
     {
     }
 
-    public virtual DbSet<Entrenadore> Entrenadores { get; set; }
+    public virtual DbSet<Entrenadores> Entrenadores { get; set; }
 
     public virtual DbSet<Membresia> Membresias { get; set; }
 
@@ -24,8 +24,9 @@ public partial class GymAdminContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Entrenadore>(entity =>
+        modelBuilder.Entity<Entrenadores>(entity =>
         {
+            entity.ToTable("Entrenadores");
             entity.HasKey(e => e.EntrenadorId).HasName("PK__Entrenad__D0EE8565581552CF");
 
             entity.HasIndex(e => e.UserId, "UQ__Entrenad__1788CC4D19B97033").IsUnique();
